@@ -1,0 +1,9 @@
+# Example Sysmon Configuration Notes
+# (For documentation purposes in the Mini SOC Lab)
+
+Sysmon was configured to log:
+- Process creation (Event ID 1)
+- Network connections (Event ID 3)
+- File creation (Event ID 11)
+
+Winlogbeat ships Windows Event Logs + Sysmon logs to the SIEM.
