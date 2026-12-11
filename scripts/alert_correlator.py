@@ -6,6 +6,7 @@ Educational use only.
 """
 
 import json
+import os
 from datetime import datetime
 from collections import defaultdict
 
@@ -67,7 +68,7 @@ Simulated SIEM alerts were correlated to identify brute-force and network scanni
 - **Source IP:** {inc['source_ip']}
 - **Severity:** {inc['severity']}
 - **Alert Count:** {inc['alert_count']}
-- **Time Range:** {inc['first_seen']} → {inc['last_seen']}
+- **Time Range:** {inc['first_seen']} -> {inc['last_seen']}
 - **Related Rules:** {', '.join(inc['related_alerts'])}
 """
 
@@ -81,16 +82,14 @@ Simulated SIEM alerts were correlated to identify brute-force and network scanni
 ## Disclaimer
 This report was generated from simulated lab data for educational purposes.
 """
-        import os
         os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
-        with open(output_path, "w") as f:
+        with open(output_path, "w", encoding="utf-8") as f:
             f.write(report)
         print(f"[+] Report written to {output_path}")
         return report
 
 
 def simulate_lab_alerts():
-    """Generate sample alerts representing lab attack simulations."""
     return [
         {"timestamp": "2026-12-11T10:15:00", "source_ip": "203.0.113.50", "rule_name": "SSH Brute Force", "attack_type": "brute_force", "target": "linux-server"},
         {"timestamp": "2026-12-11T10:15:12", "source_ip": "203.0.113.50", "rule_name": "SSH Brute Force", "attack_type": "brute_force", "target": "linux-server"},
